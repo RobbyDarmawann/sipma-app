@@ -42,6 +42,15 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        // Tambahan untuk API Mahasiswa & Dosen
+        'mahasiswa' => [
+            'driver' => 'sanctum',
+            'provider' => 'mahasiswa',
+        ],
+        'dosen' => [
+            'driver' => 'sanctum',
+            'provider' => 'dosen',
+        ],
     ],
 
     /*
@@ -64,13 +73,17 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            'model' => App\Models\User::class,
         ],
-
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        // Provider untuk tabel mahasiswa & dosen
+        'mahasiswa' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Mahasiswa::class,
+        ],
+        'dosen' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Dosen::class,
+        ],
     ],
 
     /*
